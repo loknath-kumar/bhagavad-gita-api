@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: bhagavad-gita-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/gita}
+    username: ${DATABASE_USERNAME:gita}
+    password: ${DATABASE_PASSWORD:gita}
+  flyway:
+    locations: classpath:db/migration
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json
+    min-response-size: 2KB
+
+app:
+  time-zone: Asia/Kolkata
+  import-on-startup: true
+  cors-origins: ${CORS_ORIGINS:http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /docs
